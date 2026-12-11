@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-main: #F8F9FC;
+    --surface-card: #FFFFFF;
+    --text-navy: #18243A;
+    --text-secondary: #68758B;
+    --border-color: #E5E9F2;
+    --primary-accent: #7771E8;
+    --soft-lavender: #EEEAFE;
+    --ice-blue: #E7F2FF;
+    --mint-green: #DDF5E8;
+    --success-green: #279B75;
+    --warning-amber: #E4A34B;
+    --error-red: #D95F6A;
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-navy);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  .font-technical {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* Gradients */
+.bg-varanasi-gradient {
+  background: linear-gradient(120deg, #EEEAFE 0%, #E7F2FF 45%, #F8F9FC 100%);
+}
+
+.bg-lavender-gradient {
+  background: linear-gradient(135deg, #EEEAFE 0%, #E7F2FF 100%);
+}
+
+.bg-mint-gradient {
+  background: linear-gradient(135deg, #DDF5E8 0%, #E7F2FF 100%);
+}
+
+/* Cards & Shadows */
+.varanasi-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E9F2;
+  box-shadow: 0 4px 20px -2px rgba(119, 113, 232, 0.05), 0 2px 6px -1px rgba(24, 36, 58, 0.03);
+  border-radius: 20px;
+}
+
+.varanasi-card-hover {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.varanasi-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px -4px rgba(119, 113, 232, 0.10), 0 4px 10px -2px rgba(24, 36, 58, 0.04);
+  border-color: #C9D5FF;
+}
+
+/* Utility fallbacks */
+.shadow-2xs {
+  box-shadow: 0 1px 2px rgba(24, 36, 58, 0.04);
+}
+
+.backdrop-blur-xs {
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F8F9FC;
+}
+::-webkit-scrollbar-thumb {
+  background: #E5E9F2;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #7771E8;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Air-touch cursor animation */
+@keyframes pulse-ring {
+  0% { transform: scale(0.95); opacity: 0.8; }
+  50% { transform: scale(1.15); opacity: 0.4; }
+  100% { transform: scale(0.95); opacity: 0.8; }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}

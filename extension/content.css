@@ -1,0 +1,8 @@
+/* SignBridge Omni Spotlight Effect */
+.signbridge-spotlight-active {
+  outline: 3px solid #4F8CFF !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 20px rgba(79, 140, 255, 0.6) !important;
+  border-radius: 6px !important;
+  transition: all 0.25s ease-in-out !important;
+}

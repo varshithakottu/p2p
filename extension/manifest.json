@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "SignBridge Omni — AI Accessibility Co-Pilot",
+  "version": "1.0.0",
+  "description": "Privacy-first AI accessibility and navigation co-pilot for Deaf, elderly, and regional-language users.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://localhost/*",
+    "https://*/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Open SignBridge Omni"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
